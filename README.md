@@ -4,7 +4,7 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 
 | Alpine (`pfetch`) | Luma3DS Chainloader |
 | :---: | :---: |
-| <img src=\"assets/3ds-alpine.jpg\" alt=\"Alpine Linux armhf pfetch on Old 3DS\" width=\"340\"> | <img src=\"assets/3ds-boot-firmandgodmod9.jpg\" alt=\"Luma3DS chainloader with GodMode9 and firm_linux_loader\" width=\"340\"> |
+| <img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="340"> | <img src="assets/3ds-boot-firmandgodmod9.jpg" alt="Luma3DS chainloader with GodMode9 and firm_linux_loader" width="340"> |
 
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
@@ -71,7 +71,7 @@ During the first few seconds after launching `firm_linux_loader`, both screens t
 
 | Early Boot Noise | OpenRC + On-Screen Keyboard |
 | :---: | :---: |
-| <img src=\"assets/firstsecondsboot3ds1.jpg\" alt=\"Initial framebuffer noise during early boot\" width=\"340\"> | <img src=\"assets/openrcboot3ds.jpg\" alt=\"OpenRC boot logs and on-screen keyboard on Old 3DS\" width=\"340\"> |
+| <img src="assets/firstsecondsboot3ds1.jpg" alt="Initial framebuffer noise during early boot" width="340"> | <img src="assets/openrcboot3ds.jpg" alt="OpenRC boot logs and on-screen keyboard on Old 3DS" width="340"> |
 
 ## Troubleshooting
 
