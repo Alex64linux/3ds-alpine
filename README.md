@@ -1,6 +1,6 @@
 # 3ds-alpine
 
-Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and `firm_linux_loader`, keeping the native FAT32 partition with games intact.
+Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader), keeping the native FAT32 partition with games intact.
 
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
@@ -10,7 +10,7 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 ## Hardware Requirements & Constraints
 - **Console:** Old Nintendo 3DS (2011)
 - **CPU / RAM:** ARMv6 268 MHz, 128 MB RAM
-- **Bootloader:** Luma3DS + `firm_linux_loader` (`linux-3ds`)
+- **Bootloader:** Luma3DS + [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader) ([linux-3ds](https://github.com/linux-3ds))
 - **SD card:**
   - `sdX1` (FAT32): 3DS / games partition
   - `sdX2` (ext4, label `alpine3ds`): Alpine Linux rootfs
@@ -29,7 +29,7 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 ## Troubleshooting
 
 ### VFS: Unable to mount root fs on unknown-block(254,2)
-This usually happens when the ext4 partition (`alpine3ds`) has a dirty journal (`needs_recovery`) after an improper shutdown, or when the SD card reader gets re-enumerated by your PC (e.g., from `/dev/sdb` to `/dev/sdc`).
+This usually happens when the ext4 partition (`alpine3ds`) has a dirty journal (`needs_recovery`) after an improper shutdown, or when the SD card reader gets re-enumerated by your PC (e.g., from `/dev/sdX` to `/dev/sdY`).
 
 1. Check how the SD card is currently detected:
 
@@ -51,8 +51,8 @@ This usually happens when the ext4 partition (`alpine3ds`) has a dirty journal (
     sudo umount /dev/sdX1 /dev/sdX2 2>/dev/null || true
     sudo udisksctl power-off -b /dev/sdX
 
-### sdb stuck / error during umount or power-off
-If you unplug the SD card or adapter without unmounting it first, the PC may keep a ghost device (`sdb`) and reassign the card as `sdc`. Always work on the device shown by `lsblk -f`.
+### Device stuck / error during umount or power-off
+If you unplug the SD card or adapter without unmounting it first, the PC may keep a ghost device (`sdX`) and reassign the card to a new letter (`sdY`). Always work on the device shown by `lsblk -f`.
 
 ### dwm / gui does not start
 The `linux-3ds` kernel used on the Old 3DS is legacy and graphics/DRM support is very limited. **Console/TUI** mode is the stable path.
