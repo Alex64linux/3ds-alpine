@@ -58,9 +58,9 @@ If you unplug the SD card or adapter without unmounting it first, the PC may kee
 The `linux-3ds` kernel used on the Old 3DS is legacy and graphics/DRM support is very limited. **Console/TUI** mode is the stable path.
 
 ## Credits
-- [linux-3ds](https://github.com/linux-3ds) — kernel and bootloader tooling for Nintendo 3DS.
-- [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader) — `.firm` payload used to boot Linux via Luma3DS.
-- [Alpine Linux](https://alpinelinux.org/) — lightweight `armhf` rootfs.
+- [linux-3ds](https://github.com/linux-3ds)  kernel and bootloader tooling for Nintendo 3DS.
+- [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader)  `.firm` payload used to boot Linux via Luma3DS.
+- [Alpine Linux](https://alpinelinux.org/)  lightweight `armhf` rootfs.
 
 ## License
 Released under the [MIT License](LICENSE).
