@@ -1,51 +1,61 @@
-# Alpine Linux on the Nintendo 3DS (Old)
+# 3ds-alpine
 
-Alpine armhf on the SD card, dual booted through Luma3DS. The Nintendo system is left in place.
-Kernel and loader come from https://github.com/linux-3ds
+Alpine Linux (armhf) in **dual boot** su **Old Nintendo 3DS (2011)** tramite Luma3DS e `firm_linux_loader`, mantenendo intatta la partizione FAT32 con i giochi.
 
-## Requirements
-3DS with Luma3DS, a Linux PC, an SD card with `sda1` FAT32 (3DS) and `sda2` ext4 (16 GB).
-Arch packages: `curl dtc qemu-user-static qemu-user-static-binfmt`
+## Stato del progetto
+- **Funzionante:** boot in console/TUI su partizione ext4 dedicata (`alpine3ds`).
+- **Sperimentale:** `dwm` / `gui` (il kernel `linux-3ds` e legacy, il supporto grafico/DRM e limitato).
+- **Non supportato:** Wi-Fi nativo (nessun driver funzionante).
 
-## Install
-Check the SD card device name with `lsblk` first.
+## Requisiti hardware e vincoli
+- **Console:** Old Nintendo 3DS (2011)
+- **CPU / RAM:** ARMv6 268 MHz, 128 MB RAM
+- **Bootloader:** Luma3DS + `firm_linux_loader` (`linux-3ds`)
+- **SD card:**
+  - `sdX1` (FAT32): partizione 3DS / giochi
+  - `sdX2` (ext4, label `alpine3ds`): rootfs Alpine Linux
 
-    sudo sh mkrootfs.sh /dev/sda1 /dev/sda2
-    sudo sh update.sh
+## Contenuto della repository
+- `mkrootfs.sh` - script per preparare il rootfs Alpine armhf
+- `update.sh` - script di aggiornamento
+- `keyboard3ds.c` - utility in C per il mapping dei tasti della 3DS
 
-Boot: hold START at power on, then pick `firm_linux_loader`. Always shut down with `poweroff`.
+## Utilizzo
+1. Prepara le partizioni sulla SD (FAT32 per 3DS + ext4 per Linux).
+2. Usa gli script presenti nel repository per popolare la partizione ext4.
+3. Avvia la console tenendo premuto **START** e lancia `firm_linux_loader`.
+4. **Importante:** chiudi sempre Alpine con `poweroff` prima di spegnere o estrarre la SD, per evitare corruzioni del journal ext4.
 
-## Packages
-There is no networking on the 3DS under Linux, so install from the PC:
+## Troubleshooting
 
-    sudo sh update.sh python3
+### VFS: Unable to mount root fs on unknown-block(254,2)
+Di solito succede quando la partizione ext4 (`alpine3ds`) ha il journal sporco (`needs_recovery`) dopo uno spegnimento brusco, oppure quando il lettore SD viene ri-enumerato dal PC (es. da `/dev/sdb` a `/dev/sdc`).
 
-## Button keyboard
-| Button | Action |
-|---|---|
-| Up/Down | pick a character (top right corner) |
-| Left/Right | jump by 5 |
-| L/R | change character group |
-| A | type |
-| B | backspace |
-| X | Tab |
-| Y | space |
-| START | Enter |
-| SELECT + arrows | history and cursor |
-| SELECT + B | Ctrl+C |
-| SELECT + X | new terminal (dwm) |
-| SELECT + L/R | switch window (dwm) |
-| SELECT + START | close window (dwm) |
-| SELECT + Y | quit dwm |
+1. Controlla come e vista la scheda SD in questo momento:
 
-`gui` starts dwm (experimental). The selected character shows in the bar.
-`nmtui` is installed, but there is no Wi-Fi driver, so it cannot connect.
+    lsblk -f
 
-## Status
-Tested on a 3DS: boot and fastfetch. Not tested yet: button keyboard, dwm, pfetch, htop.
+2. Smonta la partizione ext4 ed esegui `e2fsck`:
 
-## Notes
-- wlroots needs DRM, so dwl needs a newer kernel.
-- If you shrink the FAT32 partition with `fatresize`, run `fsck.fat -n` afterwards and make sure the filesystem is not larger than the partition. It happened to us. Back up before touching partitions.
-- The Alpine image is taken from `latest-stable`.
-- If boot stops at `unable to mount root fs` after writing the card from a PC, run `e2fsck -f` on the Linux partition, then `tune2fs -O ^orphan_file`. This fixed it for us.
+    sudo umount /dev/sdX2 2>/dev/null || true
+    sudo e2fsck -fy /dev/sdX2
+
+3. (Opzionale) Rimuovi `metadata_csum_seed` per maggiore compatibilita con kernel vecchi:
+
+    sudo tune2fs -O ^metadata_csum_seed /dev/sdX2 2>&1 || true
+    sudo e2fsck -pf /dev/sdX2
+    sync
+
+4. Smonta e spegni in modo pulito il lettore SD prima di estrarla:
+
+    sudo umount /dev/sdX1 /dev/sdX2 2>/dev/null || true
+    sudo udisksctl power-off -b /dev/sdX
+
+### sdb bloccato / errore durante umount o power-off
+Se stacchi la SD o l'adattatore senza smontarla prima, il PC puo mantenere un device fantasma (`sdb`) e riassegnare la scheda come `sdc`. Lavora sempre sul device mostrato da `lsblk -f`.
+
+### dwm / gui non parte
+Il kernel `linux-3ds` usato sulla Old 3DS e legacy e il supporto grafico/DRM e molto limitato. La modalita **console/TUI** e il percorso stabile.
+
+## Licenza
+Rilasciato sotto licenza [MIT](LICENSE).
