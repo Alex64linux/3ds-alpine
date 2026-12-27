@@ -1,61 +1,61 @@
 # 3ds-alpine
 
-Alpine Linux (armhf) in **dual boot** su **Old Nintendo 3DS (2011)** tramite Luma3DS e `firm_linux_loader`, mantenendo intatta la partizione FAT32 con i giochi.
+Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and `firm_linux_loader`, keeping the native FAT32 partition with games intact.
 
-## Stato del progetto
-- **Funzionante:** boot in console/TUI su partizione ext4 dedicata (`alpine3ds`).
-- **Sperimentale:** `dwm` / `gui` (il kernel `linux-3ds` e legacy, il supporto grafico/DRM e limitato).
-- **Non supportato:** Wi-Fi nativo (nessun driver funzionante).
+## Project Status
+- **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
+- **Experimental:** `dwm` / `gui` (the `linux-3ds` kernel is legacy and graphics/DRM support is limited).
+- **Not supported:** native Wi-Fi (no working drivers).
 
-## Requisiti hardware e vincoli
+## Hardware Requirements & Constraints
 - **Console:** Old Nintendo 3DS (2011)
 - **CPU / RAM:** ARMv6 268 MHz, 128 MB RAM
 - **Bootloader:** Luma3DS + `firm_linux_loader` (`linux-3ds`)
 - **SD card:**
-  - `sdX1` (FAT32): partizione 3DS / giochi
-  - `sdX2` (ext4, label `alpine3ds`): rootfs Alpine Linux
+  - `sdX1` (FAT32): 3DS / games partition
+  - `sdX2` (ext4, label `alpine3ds`): Alpine Linux rootfs
 
-## Contenuto della repository
-- `mkrootfs.sh` - script per preparare il rootfs Alpine armhf
-- `update.sh` - script di aggiornamento
-- `keyboard3ds.c` - utility in C per il mapping dei tasti della 3DS
+## Repository Contents
+- `mkrootfs.sh` - script to build the Alpine armhf rootfs
+- `update.sh` - update script
+- `keyboard3ds.c` - C utility for mapping 3DS buttons
 
-## Utilizzo
-1. Prepara le partizioni sulla SD (FAT32 per 3DS + ext4 per Linux).
-2. Usa gli script presenti nel repository per popolare la partizione ext4.
-3. Avvia la console tenendo premuto **START** e lancia `firm_linux_loader`.
-4. **Importante:** chiudi sempre Alpine con `poweroff` prima di spegnere o estrarre la SD, per evitare corruzioni del journal ext4.
+## Usage
+1. Prepare the partitions on the SD card (FAT32 for 3DS + ext4 for Linux).
+2. Use the scripts in this repository to populate the ext4 partition.
+3. Boot the console while holding **START** and launch `firm_linux_loader`.
+4. **Important:** always shut down Alpine with `poweroff` before turning off the console or removing the SD card, to avoid ext4 journal corruption.
 
 ## Troubleshooting
 
 ### VFS: Unable to mount root fs on unknown-block(254,2)
-Di solito succede quando la partizione ext4 (`alpine3ds`) ha il journal sporco (`needs_recovery`) dopo uno spegnimento brusco, oppure quando il lettore SD viene ri-enumerato dal PC (es. da `/dev/sdb` a `/dev/sdc`).
+This usually happens when the ext4 partition (`alpine3ds`) has a dirty journal (`needs_recovery`) after an improper shutdown, or when the SD card reader gets re-enumerated by your PC (e.g., from `/dev/sdb` to `/dev/sdc`).
 
-1. Controlla come e vista la scheda SD in questo momento:
+1. Check how the SD card is currently detected:
 
     lsblk -f
 
-2. Smonta la partizione ext4 ed esegui `e2fsck`:
+2. Unmount the ext4 partition and run `e2fsck`:
 
     sudo umount /dev/sdX2 2>/dev/null || true
     sudo e2fsck -fy /dev/sdX2
 
-3. (Opzionale) Rimuovi `metadata_csum_seed` per maggiore compatibilita con kernel vecchi:
+3. (Optional) Disable `metadata_csum_seed` for better compatibility with older kernels:
 
     sudo tune2fs -O ^metadata_csum_seed /dev/sdX2 2>&1 || true
     sudo e2fsck -pf /dev/sdX2
     sync
 
-4. Smonta e spegni in modo pulito il lettore SD prima di estrarla:
+4. Cleanly unmount and power off the SD card reader before removing it:
 
     sudo umount /dev/sdX1 /dev/sdX2 2>/dev/null || true
     sudo udisksctl power-off -b /dev/sdX
 
-### sdb bloccato / errore durante umount o power-off
-Se stacchi la SD o l'adattatore senza smontarla prima, il PC puo mantenere un device fantasma (`sdb`) e riassegnare la scheda come `sdc`. Lavora sempre sul device mostrato da `lsblk -f`.
+### sdb stuck / error during umount or power-off
+If you unplug the SD card or adapter without unmounting it first, the PC may keep a ghost device (`sdb`) and reassign the card as `sdc`. Always work on the device shown by `lsblk -f`.
 
-### dwm / gui non parte
-Il kernel `linux-3ds` usato sulla Old 3DS e legacy e il supporto grafico/DRM e molto limitato. La modalita **console/TUI** e il percorso stabile.
+### dwm / gui does not start
+The `linux-3ds` kernel used on the Old 3DS is legacy and graphics/DRM support is very limited. **Console/TUI** mode is the stable path.
 
-## Licenza
-Rilasciato sotto licenza [MIT](LICENSE).
+## License
+Released under the [MIT License](LICENSE).
