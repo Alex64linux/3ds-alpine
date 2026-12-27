@@ -34,7 +34,6 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 
 > **Warning:** Double-check target block devices with `lsblk -f` before running `parted`, `mkfs.ext4`, or `sudo` commands. Partitioning or formatting the wrong disk can wipe your PC/SSD.
 
-
 ### Prerequisites
 - Old Nintendo 3DS (2011) with Luma3DS (B9S) installed.
 - `firm_linux_loader` payload (`linux.firm` / `firm_linux_loader.firm`) from [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader).
@@ -106,6 +105,11 @@ If you unplug the SD card or adapter without unmounting it first, the PC may kee
 
 ### dwm / gui does not start
 The `linux-3ds` kernel used on the Old 3DS is legacy and graphics/DRM support is very limited. **Console/TUI** mode is the stable path.
+
+### Script Dependencies & Notes
+- `mkrootfs.sh`: builds the Alpine `armhf` rootfs (verify exact `root` / `chroot` / `qemu-user` requirements in the script before running).
+- `update.sh`: updates packages/rootfs state (verify expected environment variables or mount paths).
+- `keyboard3ds.c`: C utility for mapping 3DS buttons (verify build flags and target headers/toolchain).
 
 ## Credits
 - [linux-3ds](https://github.com/linux-3ds)  kernel and bootloader tooling for Nintendo 3DS.
