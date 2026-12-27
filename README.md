@@ -111,10 +111,6 @@ The `linux-3ds` kernel used on the Old 3DS is legacy and graphics/DRM support is
 - `update.sh`: updates packages/rootfs state (verify expected environment variables or mount paths).
 - `keyboard3ds.c`: C utility for mapping 3DS buttons (verify build flags and target headers/toolchain).
 
-## Contributing
-
-Contributions, bug reports, ideas, and pull requests are welcome.
-
 ## Credits
 - [linux-3ds](https://github.com/linux-3ds)  kernel and bootloader tooling for Nintendo 3DS.
 - [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader)  `.firm` payload used to boot Linux via Luma3DS.
