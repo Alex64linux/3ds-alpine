@@ -2,14 +2,9 @@
 
 Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader), keeping the native FAT32 partition with games intact.
 
-<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="360">
-
-<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="260">
-<img src="assets/3ds-boot-firmandgodmod9.jpg" alt="Luma3DS chainloader with GodMode9 and firm_linux_loader" width="260">
-<img src="assets/firstsecondsboot3ds1.jpg" alt="Initial framebuffer noise during early boot" width="260">
-<img src="assets/openrcboot3ds.jpg" alt="OpenRC boot logs and on-screen keyboard on Old 3DS" width="260">
-
-> Note: During the first few seconds after launching `firm_linux_loader`, both screens typically show static/noise before the kernel console and OpenRC logs appear.
+| Alpine (`pfetch`) | Luma3DS Chainloader |
+| :---: | :---: |
+| <img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" height="240"> | <img src="assets/3ds-boot-firmandgodmod9.jpg" alt="Luma3DS chainloader with GodMode9 and firm_linux_loader" height="240"> |
 
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
@@ -70,6 +65,13 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 2. Place `firm_linux_loader` in `/luma/payloads/` on the FAT32 partition.
 3. Because macOS does not format `ext4` natively, create/populate the `alpine3ds` `ext4` partition using a Linux VM (with USB/SD passthrough) or `e2fsprogs`/Linux tools, then unmount via Disk Utility or `diskutil eject /dev/diskN`.
 4. Boot the 3DS holding **START** and launch `firm_linux_loader`.
+
+### Early boot static / OpenRC logs
+During the first few seconds after launching `firm_linux_loader`, both screens typically show static/noise before the kernel console and OpenRC logs appear.
+
+| Early Boot Noise | OpenRC + On-Screen Keyboard |
+| :---: | :---: |
+| <img src="assets/firstsecondsboot3ds1.jpg" alt="Initial framebuffer noise during early boot" height="200"> | <img src="assets/openrcboot3ds.jpg" alt="OpenRC boot logs and on-screen keyboard on Old 3DS" height="200"> |
 
 ## Troubleshooting
 
