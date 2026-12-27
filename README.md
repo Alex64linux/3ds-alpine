@@ -2,7 +2,7 @@
 
 Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader), keeping the native FAT32 partition with games intact.
 
-![Alpine Linux armhf pfetch on Old 3DS](assets/3ds-alpine.jpg)
+<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="640">
 
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
@@ -27,6 +27,42 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 2. Use the scripts in this repository to populate the ext4 partition.
 3. Boot the console while holding **START** and launch `firm_linux_loader`.
 4. **Important:** always shut down Alpine with `poweroff` before turning off the console or removing the SD card, to avoid ext4 journal corruption.
+
+## Installation
+
+### Prerequisites
+- Old Nintendo 3DS (2011) with Luma3DS (B9S) installed.
+- `firm_linux_loader` payload (`linux.firm` / `firm_linux_loader.firm`) from [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader).
+- An SD card with enough free space for your FAT32 3DS data plus a dedicated `ext4` partition (label `alpine3ds`).
+
+### Linux (recommended)
+1. Plug in the SD card and identify the device name (never guess):
+
+    lsblk -f
+
+2. Back up your FAT32 3DS files to a safe local folder before touching partitions.
+3. Resize the FAT32 partition (`sdX1`) if needed and create the `ext4` partition (`sdX2`) labeled `alpine3ds` using `gparted` or `parted` + `mkfs.ext4 -L alpine3ds /dev/sdX2`.
+4. Copy `firm_linux_loader` into Luma3DS payloads on `sdX1` (for example `/luma/payloads/`).
+5. Run `mkrootfs.sh` from this repository to populate `sdX2` with the Alpine `armhf` rootfs.
+6. Safely unmount and power off the SD card reader:
+
+    sudo umount /dev/sdX1 /dev/sdX2 2>/dev/null || true
+    sudo udisksctl power-off -b /dev/sdX
+
+7. Insert the SD card into the 3DS, hold **START** on boot, and launch `firm_linux_loader`.
+
+### Windows
+1. Back up all files from the SD card to your PC.
+2. Use a partition manager (such as MiniTool Partition Wizard or a Linux live USB/VM with USB passthrough) to keep the FAT32 3DS partition and create a second `ext4` partition labeled `alpine3ds` (native Windows tools cannot format `ext4` properly).
+3. Copy `firm_linux_loader` to `/luma/payloads/` on the FAT32 partition.
+4. Populate the `ext4` rootfs using a WSL2/Linux environment with the SD partition passed through (or via a Linux VM), then safely eject the SD card from the system tray.
+5. Boot the 3DS holding **START** and launch `firm_linux_loader`.
+
+### macOS
+1. Back up your FAT32 3DS files to your Mac.
+2. Place `firm_linux_loader` in `/luma/payloads/` on the FAT32 partition.
+3. Because macOS does not format `ext4` natively, create/populate the `alpine3ds` `ext4` partition using a Linux VM (with USB/SD passthrough) or `e2fsprogs`/Linux tools, then unmount via Disk Utility or `diskutil eject /dev/diskN`.
+4. Boot the 3DS holding **START** and launch `firm_linux_loader`.
 
 ## Troubleshooting
 
