@@ -4,6 +4,13 @@ Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Lu
 
 <img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="360">
 
+<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="260">
+<img src="assets/3ds-boot-firmandgodmod9.jpg" alt="Luma3DS chainloader with GodMode9 and firm_linux_loader" width="260">
+<img src="assets/firstsecondsboot3ds1.jpg" alt="Initial framebuffer noise during early boot" width="260">
+<img src="assets/openrcboot3ds.jpg" alt="OpenRC boot logs and on-screen keyboard on Old 3DS" width="260">
+
+> Note: During the first few seconds after launching `firm_linux_loader`, both screens typically show static/noise before the kernel console and OpenRC logs appear.
+
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
 - **Experimental:** `dwm` / `gui` (the `linux-3ds` kernel is legacy and graphics/DRM support is limited).
