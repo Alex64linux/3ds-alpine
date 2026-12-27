@@ -2,7 +2,7 @@
 
 Alpine Linux (armhf) in **dual boot** on an **Old Nintendo 3DS (2011)** using Luma3DS and [firm_linux_loader](https://github.com/linux-3ds/firm_linux_loader), keeping the native FAT32 partition with games intact.
 
-<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="640">
+<img src="assets/3ds-alpine.jpg" alt="Alpine Linux armhf pfetch on Old 3DS" width="360">
 
 ## Project Status
 - **Working:** boot to console/TUI on a dedicated ext4 partition (`alpine3ds`).
