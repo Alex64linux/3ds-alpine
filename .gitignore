@@ -1,0 +1,6 @@
+rootfs/
+*.tar.gz
+zImage
+*.dtb
+*.bin
+*.firm
